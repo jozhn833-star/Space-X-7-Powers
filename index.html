@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpaceX 投资研究报告｜7 Powers + 三主线对比（可溯源）</title>
+  <meta name="description" content="SpaceX 7 Powers 护城河评级 + 三条主线（发射/Starlink/政府与深空）对标竞争对手，带可验证来源与关键KPI雷达。" />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b33;
+      --muted:#92a1c3;
+      --text:#e8eefc;
+      --accent:#7aa6ff;
+      --accent2:#8cffd0;
+      --danger:#ff7a7a;
+      --border:rgba(255,255,255,.09);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:26px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    [data-theme="light"]{
+      --bg:#f6f8ff;
+      --card:#ffffff;
+      --muted:#4c5b80;
+      --text:#0d1630;
+      --accent:#2b63ff;
+      --accent2:#10b981;
+      --danger:#dc2626;
+      --border:rgba(10,20,60,.12);
+      --shadow: 0 14px 40px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 650px at 25% 0%, rgba(122,166,255,.25), transparent 60%),
+                  radial-gradient(1200px 650px at 80% 10%, rgba(140,255,208,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px}
+    header{
+      border:1px solid var(--border);
+      background: linear-gradient(135deg, rgba(122,166,255,.20), rgba(140,255,208,.10));
+      border-radius:var(--radius2);
+      padding:22px 22px 18px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    header:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(700px 260px at 20% 10%, rgba(122,166,255,.18), transparent 60%),
+        radial-gradient(520px 220px at 75% 15%, rgba(140,255,208,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .hgrid{display:grid;grid-template-columns: 1.25fr .75fr;gap:18px;position:relative}
+    .title{
+      font-size:22px;
+      letter-spacing:.2px;
+      margin:0 0 6px 0;
+      font-weight:800;
+    }
+    .subtitle{margin:0;color:var(--muted);font-size:14px;}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .badge{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--text);
+      backdrop-filter: blur(8px);
+    }
+    [data-theme="light"] .badge{background:rgba(12,22,48,.04)}
+    .controls{display:flex;gap:10px;justify-content:flex-end;align-items:flex-start}
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius:999px;
+      padding:10px 12px;
+      font-size:12px;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: transform .05s ease, background .2s ease;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    [data-theme="light"] .btn{background:rgba(12,22,48,.04)}
+    .btn svg{width:14px;height:14px;opacity:.9}
+
+    nav.tabs{
+      margin-top:18px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      position:sticky; top:0;
+      padding:12px 0;
+      z-index:10;
+      backdrop-filter: blur(10px);
+    }
+    nav.tabs .tab{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      border-radius:999px;
+      padding:10px 12px;
+      font-size:12px;
+      cursor:pointer;
+      display:flex; gap:8px; align-items:center;
+      transition: background .2s ease, transform .05s ease;
+    }
+    [data-theme="light"] nav.tabs .tab{background:rgba(12,22,48,.04)}
+    nav.tabs .tab:hover{transform:translateY(-1px)}
+    nav.tabs .tab.active{
+      background: linear-gradient(135deg, rgba(122,166,255,.25), rgba(140,255,208,.12));
+      border-color: rgba(122,166,255,.55);
+    }
+    .tab small{color:var(--muted)}
+    main{margin-top:12px}
+    .page{display:none}
+    .page.active{display:block}
+
+    .grid{display:grid;grid-template-columns: 1fr 1fr;gap:14px;margin-top:14px;}
+    @media (max-width: 920px){
+      .hgrid{grid-template-columns:1fr}
+      .controls{justify-content:flex-start}
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      border:1px solid var(--border);
+      background: color-mix(in oklab, var(--card) 86%, transparent);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2{margin:0 0 8px 0;font-size:16px}
+    .card h3{margin:0 0 6px 0;font-size:14px}
+    .muted{color:var(--muted)}
+    .kpi{
+      display:grid; grid-template-columns: 1fr auto;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background: rgba(255,255,255,.04);
+      margin-top:10px;
+    }
+    [data-theme="light"] .kpi{background:rgba(12,22,48,.03)}
+    .kpi .v{font-weight:800}
+    .kpi .u{color:var(--muted);font-size:12px}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      background: rgba(255,255,255,.04);
+    }
+    [data-theme="light"] .pill{background:rgba(12,22,48,.03)}
+    .pill .dot{
+      width:8px;height:8px;border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(140,255,208,.16);
+    }
+    .pill.warn .dot{background:var(--danger); box-shadow:0 0 0 4px rgba(255,122,122,.18)}
+    .pill.info .dot{background:var(--accent); box-shadow:0 0 0 4px rgba(122,166,255,.16)}
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--border);
+      margin-top:10px;
+    }
+    th, td{
+      padding:10px 10px;
+      font-size:12.5px;
+      vertical-align:top;
+      border-bottom:1px solid var(--border);
+    }
+    th{
+      text-align:left;
+      font-weight:800;
+      background: rgba(255,255,255,.06);
+    }
+    [data-theme="light"] th{background:rgba(12,22,48,.04)}
+    tr:last-child td{border-bottom:none}
+    td .muted{font-size:12px}
+    .note{
+      border-left: 3px solid rgba(122,166,255,.65);
+      padding:10px 12px;
+      background: rgba(122,166,255,.08);
+      border-radius: 14px;
+      margin-top:12px;
+      color: color-mix(in oklab, var(--text) 92%, var(--muted));
+    }
+
+    .scores{display:grid;gap:10px;margin-top:10px}
+    .score{
+      display:grid;
+      grid-template-columns: 160px 1fr 52px;
+      gap:10px;
+      align-items:center;
+      font-size:12px;
+    }
+    @media(max-width: 520px){ .score{grid-template-columns: 120px 1fr 42px;} }
+    .bar{
+      height:10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      position:relative;
+      overflow:hidden;
+      border: 1px solid var(--border);
+    }
+    [data-theme="light"] .bar{background:rgba(12,22,48,.05)}
+    .bar > i{
+      position:absolute; inset:0 auto 0 0;
+      width:0%;
+      background: linear-gradient(90deg, rgba(122,166,255,.9), rgba(140,255,208,.9));
+      border-radius:999px;
+    }
+    .score .n{font-weight:800}
+    .score .val{font-family:var(--mono); color:var(--muted); text-align:right}
+
+    .abbr{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:2px 6px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      display:inline-flex;
+      gap:6px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    [data-theme="light"] .abbr{background:rgba(12,22,48,.03)}
+    .abbr .exp{
+      font-family:var(--sans);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .sources ol{margin:8px 0 0 18px;padding:0}
+    .sources li{margin:6px 0}
+    .sources a{color:var(--accent); text-decoration:none}
+    .sources a:hover{text-decoration:underline}
+
+    @media print{
+      nav.tabs, .controls{display:none !important}
+      header{box-shadow:none}
+      .card{box-shadow:none}
+      body{background:#fff;color:#000}
+      [data-theme="light"] body{background:#fff}
+      a{color:#000}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hgrid">
+        <div>
+          <h1 class="title">SpaceX 投资研究报告｜7 Powers（七种力量）+ 三主线竞争对比</h1>
+          <p class="subtitle">
+            目标：用 <b>Hamilton Helmer《7 Powers》</b>框架，把 SpaceX 的护城河拆到<b>可验证数字</b>与<b>可溯源来源</b>；并对三条主线分别选择“最强竞争者”做 L2 级别对比。
+          </p>
+          <div class="badges">
+            <span class="badge">不使用 Wikipedia</span>
+            <span class="badge">优先：官方/监管/合同公告</span>
+            <span class="badge">补充：Reuters 等一线媒体</span>
+            <span class="badge">Not financial advice（非投资建议）</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="themeBtn" title="切换主题">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            主题
+          </button>
+          <button class="btn" onclick="window.print()" title="打印/导出PDF">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 9V3h12v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 14h12v7H6v-7Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            打印
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Pages">
+      <button class="tab active" data-page="p0">概览 <small>Executive</small></button>
+      <button class="tab" data-page="p1">7 Powers 评级 <small>Company</small></button>
+      <button class="tab" data-page="p2">主线A：发射 vs ULA <small>Launch</small></button>
+      <button class="tab" data-page="p3">主线B：Starlink vs Kuiper <small>Connectivity</small></button>
+      <button class="tab" data-page="p4">主线C：政府/深空 vs Blue Origin <small>Gov/Deep</small></button>
+      <button class="tab" data-page="p5">KPI 雷达 <small>Radar</small></button>
+      <button class="tab" data-page="p6">缩写表 <small>Glossary</small></button>
+      <button class="tab" data-page="p7">来源与方法 <small>Sources</small></button>
+    </nav>
+
+    <main>
+      <section class="page active" id="p0">
+        <div class="grid">
+          <div class="card">
+            <h2>一页结论（投资者能直接用）</h2>
+            <p class="muted">SpaceX 的护城河不是一条，而是三条主线互相“喂养”的复合结构：发射（成本/频次）→ Starlink（网络经济）→ 政府预算池（绑定与门槛）。</p>
+
+            <div class="kpi">
+              <div>
+                <div class="v">国家安全发射份额领先</div>
+                <div class="u">
+                  <span class="abbr" data-key="NSSL_L2">NSSL Phase 3 Lane 2</span>：SpaceX 28 任务 / $5.9B；ULA 19 / $5.3B；Blue Origin 7 / $2.3B
+                </div>
+              </div>
+              <div class="pill info"><span class="dot"></span> 强验证</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">Starlink 网络规模与体验指标已进入“工业化阶段”</div>
+                <div class="u">
+                  Starlink 官方：&gt;600 万活跃客户；&gt;7,800 在轨卫星；过去一年：100+ 任务、2,300+ 新增卫星、~450 Tbps 容量；美国峰时中位下载 ~200 Mbps、峰时中位延迟 25.7 ms
+                </div>
+              </div>
+              <div class="pill"><span class="dot"></span> 强验证</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">政府深空与情报预算池绑定</div>
+                <div class="u">
+                  <span class="abbr" data-key="NASA_HLS">NASA HLS</span>：$2.89B（SpaceX）；Reuters：<span class="abbr" data-key="NRO">NRO</span> 相关 Starshield 合同 $1.8B
+                </div>
+              </div>
+              <div class="pill info"><span class="dot"></span> 强验证</div>
+            </div>
+
+            <div class="note">
+              <b>最大不确定性（需要雷达持续跟）：</b>
+              <ul style="margin:8px 0 0 18px">
+                <li><b>Kuiper</b> 是否接近其监管部署里程碑（2026-07-30 前完成 50% 卫星“发射并运营”）。</li>
+                <li>国防/情报端是否因“多样化供应链”而重分配订单结构（政策变量）。</li>
+                <li>发射节奏的监管天花板（基地扩容、环境许可）是否成为瓶颈。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>三条主线与“最强对手”锁定</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>主线</th>
+                  <th>边界</th>
+                  <th>最强竞争者</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>A｜Launch & Transportation</b><br><span class="muted">轨道发射与运输服务</span></td>
+                  <td>Falcon 9 / Heavy 的商业+政府发射交付能力；以及国安发射订单池份额。</td>
+                  <td><b>ULA</b><br><span class="muted">United Launch Alliance（联合发射联盟）</span></td>
+                </tr>
+                <tr>
+                  <td><b>B｜Starlink Connectivity</b><br><span class="muted">LEO 卫星互联网与连接</span></td>
+                  <td>用户规模、在轨星座、网络容量与体验指标；含 Direct-to-Cell。</td>
+                  <td><b>Amazon Kuiper</b><br><span class="muted">Project Kuiper（“柯伊伯计划”）</span></td>
+                </tr>
+                <tr>
+                  <td><b>C｜Gov/Defense & Deep Space</b><br><span class="muted">政府/国防与深空载人项目</span></td>
+                  <td>NASA 探月（HLS）、国安发射（NSSL）、情报体系（Starshield）等高门槛预算池。</td>
+                  <td><b>Blue Origin</b><br><span class="muted">蓝色起源</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="sources">
+              <h3 style="margin-top:14px">本页关键来源</h3>
+              <ol>
+                <li><a href="https://www.spaceforce.mil/News/Article-Display/Article/4146459/space-systems-command-awards-national-security-space-launch-phase-3-lane-2-cont/" target="_blank" rel="noreferrer">U.S. Space Force / SSC：NSSL Phase 3 Lane 2（任务结构与份额）</a></li>
+                <li><a href="https://starlink.com/updates/network-update" target="_blank" rel="noreferrer">Starlink 官方 Network Update（2025-07-14）</a></li>
+                <li><a href="https://www.nasa.gov/news-release/as-artemis-moves-forward-nasa-picks-spacex-to-land-next-americans-on-moon/" target="_blank" rel="noreferrer">NASA：选择 SpaceX 作为 HLS（2021-04-16）</a></li>
+                <li><a href="https://www.reuters.com/technology/space/musks-spacex-is-building-spy-satellite-network-us-intelligence-agency-sources-2024-03-16/" target="_blank" rel="noreferrer">Reuters：Starshield/NRO $1.8B（2024-03-16）</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p1">
+        <div class="grid">
+          <div class="card">
+            <h2>公司级 7 Powers（七种力量）评分</h2>
+            <p class="muted">评分 1–5：5 = 行业级统治优势且可持续性强；4 = 明显优势但有可见侵蚀路径；3 = 有优势但可追平；2 = 弱；1 = 基本无。</p>
+            <div class="scores" id="spacexScores"></div>
+            <div class="note">
+              <b>一句话解释 SpaceX 的“复合护城河”：</b><br/>
+              用主线A 的工业化发射能力，持续喂养主线B 的网络经济（Starlink）；再用 Starlink/Starshield 的规模与系统能力，反哺主线C 的政府预算池绑定。最终形成 <b>Process + Scale + Network</b> 的飞轮。
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>每个 Power 的“证据形态”（你可以怎么验证）</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Power</th>
+                  <th>SpaceX 核心论点</th>
+                  <th>可验证证据（示例）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Scale Economies</b><br><span class="muted">规模经济</span></td>
+                  <td>高频复用 + 自用需求（Starlink）→ 单位成本曲线显著下降。</td>
+                  <td>Falcon 9 官方定价；Starlink 年任务数/新增卫星/容量；国安订单池份额。</td>
+                </tr>
+                <tr>
+                  <td><b>Network Economies</b><br><span class="muted">网络经济</span></td>
+                  <td>Starlink “节点越多/容量越大/覆盖越密”→ 体验更好→ 用户更多。</td>
+                  <td>Starlink 官方：活跃客户、在轨卫星、容量、峰时延迟/下载。</td>
+                </tr>
+                <tr>
+                  <td><b>Counter-Positioning</b><br><span class="muted">反定位</span></td>
+                  <td>传统低频高保障体系很难完全复制高频复用商业模式。</td>
+                  <td>NSSL 份额变化、对手认证与频次爬坡速度。</td>
+                </tr>
+                <tr>
+                  <td><b>Switching Costs</b><br><span class="muted">转换成本</span></td>
+                  <td>政府/国防/深空合同“体系绑定”，换供应商成本高。</td>
+                  <td>NASA HLS 合同金额；NSSL 认证/Requirement 角色；Starshield/NRO 合同披露。</td>
+                </tr>
+                <tr>
+                  <td><b>Branding</b><br><span class="muted">品牌</span></td>
+                  <td>在航天领域，品牌=交付可信度信号（尤其政府端）。</td>
+                  <td>任务份额、官方 KPI 披露透明度、长期交付记录。</td>
+                </tr>
+                <tr>
+                  <td><b>Cornered Resource</b><br><span class="muted">资源占有</span></td>
+                  <td>复合资源：发射场/回收体系/供应链/认证资质/在轨规模。</td>
+                  <td>基地许可与扩容（EIS/ROD）；监管文件；星座规模与落地经验。</td>
+                </tr>
+                <tr>
+                  <td><b>Process Power</b><br><span class="muted">流程能力</span></td>
+                  <td>制造—发射—在轨—商业—反馈 的高频闭环，难复制。</td>
+                  <td>Starlink 年度扩张指标；国安发射“早期主份额”定位（SSC）。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="sources">
+              <h3 style="margin-top:14px">本页关键来源</h3>
+              <ol>
+                <li><a href="https://www.spacex.com/assets/media/Capabilities%26Services.pdf" target="_blank" rel="noreferrer">SpaceX Capabilities & Services（PDF）</a></li>
+                <li><a href="https://starlink.com/updates/network-update" target="_blank" rel="noreferrer">Starlink 官方 Network Update（2025-07-14）</a></li>
+                <li><a href="https://www.spaceforce.mil/News/Article-Display/Article/4146459/space-systems-command-awards-national-security-space-launch-phase-3-lane-2-cont/" target="_blank" rel="noreferrer">U.S. Space Force / SSC：NSSL Phase 3 Lane 2</a></li>
+                <li><a href="https://www.reuters.com/business/aerospace-defense/spacex-ula-expected-clinch-multibillion-dollar-contract-key-pentagon-launch-2025-04-04/" target="_blank" rel="noreferrer">Reuters：NSSL Phase 3 Lane 2 金额拆分（2025-04-04）</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p2">
+        <div class="grid">
+          <div class="card">
+            <h2>主线A：轨道发射与运输服务（Launch & Transportation）</h2>
+            <p class="muted">
+              核心问题：SpaceX 能否长期维持“成本曲线 + 交付节奏 + 国安份额”的组合优势？<br/>
+              最大竞争者：<b>ULA</b>（联合发射联盟）。
+            </p>
+
+            <div class="kpi">
+              <div>
+                <div class="v">Falcon 9 官方标价</div>
+                <div class="u">$69.85M（through 2025）｜来源：SpaceX Capabilities & Services（PDF）</div>
+              </div>
+              <div class="pill"><span class="dot"></span> High</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">国安发射份额（FY25–FY29 预期）</div>
+                <div class="u"><span class="abbr" data-key="NSSL_L2">NSSL Phase 3 Lane 2</span>：SpaceX 28（~60%） vs ULA 19（~40%）；Blue Origin 7（Order Year 2 起）</div>
+              </div>
+              <div class="pill info"><span class="dot"></span> High</div>
+            </div>
+
+            <div class="note">
+              <b>解读（非航天投资者版）：</b>
+              <ul style="margin:8px 0 0 18px">
+                <li><b>份额</b> = “最难、最贵、最敏感”的国家级任务里，谁被允许做最多。</li>
+                <li><b>Lane 2</b> 代表复杂轨道/高保障任务池；不是“谁都能接”。</li>
+                <li>主线A 的 7 Powers 核心在 <b>Scale + Process + Switching</b>（规模+流程+认证/转换成本）。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>主线A：L2 对比表（SpaceX vs ULA）</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>SpaceX</th>
+                  <th>ULA</th>
+                  <th>为什么重要</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>订单池份额</b></td>
+                  <td>28 任务 / $5.9B（预期）</td>
+                  <td>19 任务 / $5.3B（预期）</td>
+                  <td>决定长期收入确定性与“资格背书”。</td>
+                </tr>
+                <tr>
+                  <td><b>单位经济性代理</b></td>
+                  <td>Falcon 9 标价 $69.85M</td>
+                  <td>价格公开度较低（通常按任务/配置差异较大）</td>
+                  <td>公开标价+高频交付往往意味着成本曲线更透明、更可规模化。</td>
+                </tr>
+                <tr>
+                  <td><b>监管/产能天花板</b></td>
+                  <td>发射基地环评讨论总体上限：最多 100 次/年（Vandenberg/VSFB）</td>
+                  <td>受火箭与发射场节奏、国安任务排期影响</td>
+                  <td>发射频次能否继续上升，决定规模经济能否继续滚雪球。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="margin-top:14px">主线A 7 Powers（子评分）</h3>
+            <div class="scores" id="lineAScores"></div>
+
+            <div class="sources">
+              <h3 style="margin-top:14px">本页关键来源</h3>
+              <ol>
+                <li><a href="https://www.spacex.com/assets/media/Capabilities%26Services.pdf" target="_blank" rel="noreferrer">SpaceX Capabilities & Services（PDF）</a></li>
+                <li><a href="https://www.spaceforce.mil/News/Article-Display/Article/4146459/space-systems-command-awards-national-security-space-launch-phase-3-lane-2-cont/" target="_blank" rel="noreferrer">U.S. Space Force / SSC：NSSL Phase 3 Lane 2（2025-04-04）</a></li>
+                <li><a href="https://www.reuters.com/business/aerospace-defense/spacex-ula-expected-clinch-multibillion-dollar-contract-key-pentagon-launch-2025-04-04/" target="_blank" rel="noreferrer">Reuters：NSSL Lane 2 合同金额拆分</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p3">
+        <div class="grid">
+          <div class="card">
+            <h2>主线B：Starlink 连接（LEO Satellite Broadband）</h2>
+            <p class="muted">
+              核心问题：Starlink 的网络经济能否长期维持领先？对手追赶的“硬约束”是什么？<br/>
+              最大竞争者：<b>Amazon Project Kuiper</b>（柯伊伯计划）。
+            </p>
+
+            <div class="kpi">
+              <div>
+                <div class="v">官方披露的网络规模</div>
+                <div class="u">活跃客户 &gt; 600 万；在轨卫星 &gt; 7,800；过去一年：100+ 任务、2,300+ 卫星、~450 Tbps 容量</div>
+              </div>
+              <div class="pill"><span class="dot"></span> High</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">官方披露的体验指标（美国）</div>
+                <div class="u">峰时中位下载 ~200 Mbps；峰时中位延迟 25.7 ms</div>
+              </div>
+              <div class="pill"><span class="dot"></span> High</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">Kuiper 的监管“生死线”</div>
+                <div class="u">
+                  <span class="abbr" data-key="FCC">FCC</span> 授权星座（3,236 颗）并附带部署条件；常被引用的硬期限为 2026-07-30 前完成 50% “发射并运营”（具体条款以 FCC 文件为准）。
+                </div>
+              </div>
+              <div class="pill warn"><span class="dot"></span> 关键变量</div>
+            </div>
+
+            <div class="note">
+              <b>解读：</b> 主线B 的护城河核心是 <b>Network + Scale + Process</b>。对手追赶不是靠“宣布”，而是靠“把卫星按期限发上去并稳定运营”，否则网络经济起不来。
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>主线B：L2 对比表（Starlink vs Kuiper）</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>Starlink（SpaceX）</th>
+                  <th>Kuiper（Amazon）</th>
+                  <th>为什么重要</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>网络经济现状</b></td>
+                  <td>&gt;6M 活跃客户，明确体验指标披露</td>
+                  <td>仍在快速部署期（用户数据公开披露有限）</td>
+                  <td>网络效应“已兑现” vs “待兑现”。</td>
+                </tr>
+                <tr>
+                  <td><b>在轨规模代理</b></td>
+                  <td>&gt;7,800 在轨卫星（官方）</td>
+                  <td>目标规模 3,236（FCC 授权）</td>
+                  <td>规模决定覆盖密度、容量冗余与服务体验上限。</td>
+                </tr>
+                <tr>
+                  <td><b>关键约束</b></td>
+                  <td>监管/轨道治理、容量持续扩张、终端与地面网络投入</td>
+                  <td>部署里程碑（期限）+ 发射供给与制造节拍</td>
+                  <td>Kuiper 的期限压力可以迫使“加速”，也可能带来“延期/豁免/调整”。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="margin-top:14px">主线B 7 Powers（子评分）</h3>
+            <div class="scores" id="lineBScores"></div>
+
+            <div class="sources">
+              <h3 style="margin-top:14px">本页关键来源</h3>
+              <ol>
+                <li><a href="https://starlink.com/updates/network-update" target="_blank" rel="noreferrer">Starlink 官方 Network Update（2025-07-14）</a></li>
+                <li><a href="https://www.fcc.gov/document/fcc-authorizes-kuiper-satellite-constellation" target="_blank" rel="noreferrer">FCC：授权 Kuiper 星座（FCC-20-102）</a></li>
+                <li><a href="https://docs.fcc.gov/public/attachments/DA-24-224A1.pdf" target="_blank" rel="noreferrer">FCC PDF：Kuiper 许可修改（DA-24-224A1，2024-03-08）</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p4">
+        <div class="grid">
+          <div class="card">
+            <h2>主线C：政府/国防与深空载人（Gov/Defense & Deep Space）</h2>
+            <p class="muted">
+              核心问题：SpaceX 是否能持续锁定高门槛预算池，并把交付记录变成“制度化准入优势”？<br/>
+              最大竞争者：<b>Blue Origin</b>（蓝色起源）。
+            </p>
+
+            <div class="kpi">
+              <div>
+                <div class="v">NASA 载人登月着陆器合同（SpaceX）</div>
+                <div class="u"><span class="abbr" data-key="NASA_HLS">NASA HLS</span>：$2.89B（NASA 新闻稿，2021-04-16）</div>
+              </div>
+              <div class="pill"><span class="dot"></span> High</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">NASA 第二家登月着陆器（Blue Origin）</div>
+                <div class="u"><span class="abbr" data-key="NASA_ARTEMIS_V">NASA Artemis V</span>：$3.4B（NASA 新闻稿，2023-05-19）</div>
+              </div>
+              <div class="pill"><span class="dot"></span> High</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">情报体系项目绑定（披露）</div>
+                <div class="u">Reuters：Starshield 为 <span class="abbr" data-key="NRO">NRO</span> 相关项目，合同 $1.8B（2024-03-16）</div>
+              </div>
+              <div class="pill info"><span class="dot"></span> High</div>
+            </div>
+
+            <div class="note">
+              <b>解读：</b> 主线C 的护城河更像“准入 + 体系绑定”。你要盯的不是“谁的 PPT 更酷”，而是谁能在高门槛合同里持续达成里程碑、获得增量订单。
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>主线C：L2 对比表（SpaceX vs Blue Origin）</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>SpaceX</th>
+                  <th>Blue Origin</th>
+                  <th>为什么重要</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>NASA HLS 合同</b></td>
+                  <td>$2.89B（Artemis 着陆器）</td>
+                  <td>$3.4B（Artemis V 第二家着陆器）</td>
+                  <td>是“预算池绑定”的最硬证据；也定义了交付里程碑。</td>
+                </tr>
+                <tr>
+                  <td><b>国安发射协同</b></td>
+                  <td>在 <span class="abbr" data-key="NSSL_L2">NSSL Phase 3 Lane 2</span> 中为 Requirement 1，承担早期多数任务</td>
+                  <td>Requirement 3（Order Year 2 起有任务机会）</td>
+                  <td>反映“政府端信任与交付节奏”差异。</td>
+                </tr>
+                <tr>
+                  <td><b>情报/国防体系</b></td>
+                  <td>Reuters 披露 Starshield/NRO $1.8B</td>
+                  <td>暂无同级公开披露可对标金额</td>
+                  <td>这类合同往往意味着更高转换成本与长期续单空间。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="margin-top:14px">主线C 7 Powers（子评分）</h3>
+            <div class="scores" id="lineCScores"></div>
+
+            <div class="sources">
+              <h3 style="margin-top:14px">本页关键来源</h3>
+              <ol>
+                <li><a href="https://www.nasa.gov/news-release/as-artemis-moves-forward-nasa-picks-spacex-to-land-next-americans-on-moon/" target="_blank" rel="noreferrer">NASA：选择 SpaceX 作为 HLS（2021-04-16）</a></li>
+                <li><a href="https://www.nasa.gov/news-release/nasa-selects-blue-origin-as-second-artemis-lunar-lander-provider/" target="_blank" rel="noreferrer">NASA：选择 Blue Origin 作为 Artemis V HLS 供应商（2023-05-19）</a></li>
+                <li><a href="https://www.reuters.com/technology/space/musks-spacex-is-building-spy-satellite-network-us-intelligence-agency-sources-2024-03-16/" target="_blank" rel="noreferrer">Reuters：Starshield/NRO $1.8B（2024-03-16）</a></li>
+                <li><a href="https://www.spaceforce.mil/News/Article-Display/Article/4146459/space-systems-command-awards-national-security-space-launch-phase-3-lane-2-cont/" target="_blank" rel="noreferrer">SSC：NSSL Phase 3 Lane 2（Requirement 角色与预期任务）</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p5">
+        <div class="grid">
+          <div class="card">
+            <h2>KPI 雷达（可直接用于周更/自动化）</h2>
+            <p class="muted">你可以把下面字段固化为 JSON schema：每条 KPI 都带 as_of 日期、来源链接、来源层级与置信度。</p>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>KPI</th>
+                  <th>主线</th>
+                  <th>推荐来源</th>
+                  <th>更新频率</th>
+                  <th>解释（非航天版）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>任务份额与金额</b><br><span class="muted">SpaceX/ULA/Blue</span></td>
+                  <td>A / C</td>
+                  <td>SSC / Space Force + Reuters 交叉</td>
+                  <td>季度/年度</td>
+                  <td>决定“最难订单池里谁是主供方”。</td>
+                </tr>
+                <tr>
+                  <td><b>Falcon 9 标价</b></td>
+                  <td>A</td>
+                  <td>SpaceX Capabilities PDF</td>
+                  <td>半年/年度</td>
+                  <td>公开标价是成本曲线与定价权的窗口。</td>
+                </tr>
+                <tr>
+                  <td><b>Starlink 活跃用户、在轨卫星、容量</b></td>
+                  <td>B</td>
+                  <td>Starlink 官方 Network Update</td>
+                  <td>季度/半年</td>
+                  <td>网络经济的“硬指标”。</td>
+                </tr>
+                <tr>
+                  <td><b>Starlink 体验：峰时下载/延迟</b></td>
+                  <td>B</td>
+                  <td>Starlink 官方 Network Update（方法披露）</td>
+                  <td>季度/半年</td>
+                  <td>体验决定留存与提价能力。</td>
+                </tr>
+                <tr>
+                  <td><b>Kuiper 部署里程碑完成率</b></td>
+                  <td>B</td>
+                  <td>FCC 文件（授权/修改/豁免）</td>
+                  <td>月度/季度</td>
+                  <td>对手是否能在期限前“组网到可用”。</td>
+                </tr>
+                <tr>
+                  <td><b>HLS 里程碑/合同修改</b></td>
+                  <td>C</td>
+                  <td>NASA 官方新闻稿与项目页</td>
+                  <td>事件驱动</td>
+                  <td>深空项目以“里程碑交付”为价值核心。</td>
+                </tr>
+                <tr>
+                  <td><b>Starshield/国防卫星项目披露</b></td>
+                  <td>C</td>
+                  <td>Reuters / 官方声明（如有）</td>
+                  <td>事件驱动</td>
+                  <td>更强“体系绑定”的信号。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="note">
+              <b>去重与真伪规则（建议写进你的雷达系统）：</b>
+              <ol style="margin:8px 0 0 18px">
+                <li>同一 KPI 多来源冲突：优先 Official/Regulator/Contract；再用 Reuters；行业媒体只做辅助。</li>
+                <li>任何“收入/利润/估值传言”不作为核心输入，除非来自审计/监管/合同或同级权威披露。</li>
+                <li>每条 KPI 记录必须有 <code style="font-family:var(--mono)">source_url</code> 与 <code style="font-family:var(--mono)">as_of_date</code>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>可观察“投资触发条件”（用于你自己的决策框架）</h2>
+            <p class="muted">这里的“建议”是研究型的：用触发条件与监控指标表达，不直接给出买卖指令。</p>
+
+            <div class="kpi">
+              <div>
+                <div class="v">触发条件 1：Kuiper 逼近部署里程碑</div>
+                <div class="u">看 FCC 文件（授权/修改/延期/豁免）+ 可观测在轨进度。对 Starlink 的定价权与增速压力最敏感。</div>
+              </div>
+              <div class="pill warn"><span class="dot"></span> 关键</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">触发条件 2：NSSL 年度订单分配趋势</div>
+                <div class="u">看 SSC “Order Year” 后续，判断 SpaceX 是否持续拿到早期主份额，以及 ULA/Blue 是否爬坡成功。</div>
+              </div>
+              <div class="pill info"><span class="dot"></span> 高信号</div>
+            </div>
+
+            <div class="kpi">
+              <div>
+                <div class="v">触发条件 3：Starshield/深空项目扩单</div>
+                <div class="u">看 Reuters/官方声明的“续单/扩单/新增合作方”信号，决定预算池绑定强度。</div>
+              </div>
+              <div class="pill"><span class="dot"></span> 高信号</div>
+            </div>
+
+            <div class="sources">
+              <h3 style="margin-top:14px">本页关键来源</h3>
+              <ol>
+                <li><a href="https://starlink.com/updates/network-update" target="_blank" rel="noreferrer">Starlink 官方 Network Update</a></li>
+                <li><a href="https://www.fcc.gov/document/fcc-authorizes-kuiper-satellite-constellation" target="_blank" rel="noreferrer">FCC：Kuiper 授权（FCC-20-102）</a></li>
+                <li><a href="https://www.spaceforce.mil/News/Article-Display/Article/4146459/space-systems-command-awards-national-security-space-launch-phase-3-lane-2-cont/" target="_blank" rel="noreferrer">SSC：NSSL Phase 3 Lane 2</a></li>
+                <li><a href="https://www.reuters.com/technology/space/musks-spacex-is-building-spy-satellite-network-us-intelligence-agency-sources-2024-03-16/" target="_blank" rel="noreferrer">Reuters：Starshield/NRO 披露</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p6">
+        <div class="grid">
+          <div class="card">
+            <h2>缩写表（Glossary）</h2>
+            <p class="muted">你要求“关键缩写后必须跟英文全称 + 中文翻译”。页面内我已用自动扩展实现；这里给你一份总表，便于无航天背景的投资者快速扫盲。</p>
+
+            <input id="glossSearch" placeholder="搜索缩写（例如：NSSL / HLS / FCC）" style="
+              width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--border);
+              background:rgba(255,255,255,.04);color:var(--text);outline:none;
+            " />
+            <div id="glossaryList" style="margin-top:12px"></div>
+          </div>
+
+          <div class="card">
+            <h2>阅读提示（给非航天投资者）</h2>
+            <div class="note">
+              <b>三个最关键的“航天=商业”翻译：</b>
+              <ul style="margin:8px 0 0 18px">
+                <li><b>认证/资质</b>（例如 NSSL）≈ 高门槛市场的“准入许可”。</li>
+                <li><b>星座规模/容量</b> ≈ 通信网络的“基站数量 + 带宽供给”。</li>
+                <li><b>里程碑合同</b>（NASA HLS）≈ 分期付款的交付承诺，延期会改变后续订单结构。</li>
+              </ul>
+            </div>
+
+            <div class="note">
+              <b>可复核的阅读顺序：</b>
+              <ol style="margin:8px 0 0 18px">
+                <li>先看 Starlink 官方 Network Update（规模与体验）。</li>
+                <li>再看 SSC 的 NSSL Lane 2 官方稿（份额与角色）。</li>
+                <li>最后看 NASA 两个 HLS 新闻稿（谁拿到深空大单）。</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="p7">
+        <div class="grid">
+          <div class="card sources">
+            <h2>来源与方法（Source-of-Truth）</h2>
+            <p class="muted">
+              你明确要求“真实性与可溯源性”，因此我们采用来源分层（Source Tier）：
+              <b>Official / Regulator / Contract</b> &gt; <b>Tier-1 Media（Reuters）</b> &gt; 行业媒体（仅作补充）。
+            </p>
+            <h3>核心来源清单（可直接点击核验）</h3>
+            <ol>
+              <li><a href="https://www.spacex.com/assets/media/Capabilities%26Services.pdf" target="_blank" rel="noreferrer">SpaceX：Capabilities &amp; Services（Falcon 9 定价等）</a></li>
+              <li><a href="https://starlink.com/updates/network-update" target="_blank" rel="noreferrer">Starlink：Network Update（2025-07-14）</a></li>
+              <li><a href="https://www.spaceforce.mil/News/Article-Display/Article/4146459/space-systems-command-awards-national-security-space-launch-phase-3-lane-2-cont/" target="_blank" rel="noreferrer">U.S. Space Force / SSC：NSSL Phase 3 Lane 2（2025-04-04）</a></li>
+              <li><a href="https://www.reuters.com/business/aerospace-defense/spacex-ula-expected-clinch-multibillion-dollar-contract-key-pentagon-launch-2025-04-04/" target="_blank" rel="noreferrer">Reuters：NSSL Lane 2 合同金额拆分（2025-04-04）</a></li>
+              <li><a href="https://www.nasa.gov/news-release/as-artemis-moves-forward-nasa-picks-spacex-to-land-next-americans-on-moon/" target="_blank" rel="noreferrer">NASA：选择 SpaceX HLS（2021-04-16）</a></li>
+              <li><a href="https://www.nasa.gov/news-release/nasa-selects-blue-origin-as-second-artemis-lunar-lander-provider/" target="_blank" rel="noreferrer">NASA：选择 Blue Origin 作为 Artemis V HLS 供应商（2023-05-19）</a></li>
+              <li><a href="https://www.fcc.gov/document/fcc-authorizes-kuiper-satellite-constellation" target="_blank" rel="noreferrer">FCC：授权 Kuiper 星座（FCC-20-102）</a></li>
+              <li><a href="https://docs.fcc.gov/public/attachments/DA-24-224A1.pdf" target="_blank" rel="noreferrer">FCC：Kuiper 许可修改（DA-24-224A1，2024-03-08）</a></li>
+              <li><a href="https://www.reuters.com/technology/space/musks-spacex-is-building-spy-satellite-network-us-intelligence-agency-sources-2024-03-16/" target="_blank" rel="noreferrer">Reuters：Starshield/NRO $1.8B（2024-03-16）</a></li>
+            </ol>
+
+            <div class="note">
+              <b>方法论小抄（你以后用 Perplexity/其它雷达喂给我也按这个）</b><br/>
+              1) 每条 KPI 记录必须有链接与日期；2) 冲突以来源层级决胜；3) 不把“估值/收入传言”当核心输入；4) 关键结论必须至少 1 条 Official/Regulator/Contract 或 Reuters 支撑。
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>免责声明</h2>
+            <p class="muted">
+              本网页为研究型信息整理与框架化分析，不构成投资建议或买卖指令。私募股权/二级份额交易涉及流动性、锁定期与法律结构风险；在做任何决策前请结合自身情况并咨询持牌专业人士。
+            </p>
+
+            <h3>我可以继续为你做什么（下一步可选）</h3>
+            <ul style="margin:8px 0 0 18px">
+              <li>把 KPI 雷达输出成可直接跑的 JSON 模板（你每周贴数据就能自动更新本网页）。</li>
+              <li>为每条主线补充“反证清单”（哪些事件会削弱某条 Power）。</li>
+              <li>如果你有 SpaceX 二级份额/基金条款（PDF），我可以按条款做尽调风险清单（同样坚持可溯源）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+  const G = {
+    "NSSL_L2": {short:"NSSL Phase 3 Lane 2", en:"National Security Space Launch, Phase 3, Lane 2", zh:"国家安全太空发射（第三阶段，第2通道）"},
+    "NASA_HLS": {short:"NASA HLS", en:"National Aeronautics and Space Administration – Human Landing System", zh:"美国国家航空航天局——载人登月着陆系统"},
+    "NASA_ARTEMIS_V": {short:"NASA Artemis V", en:"National Aeronautics and Space Administration – Artemis V mission", zh:"美国国家航空航天局——阿尔忒弥斯 V 任务"},
+    "FCC": {short:"FCC", en:"Federal Communications Commission", zh:"美国联邦通信委员会"},
+    "FAA": {short:"FAA", en:"Federal Aviation Administration", zh:"美国联邦航空管理局"},
+    "EIS": {short:"EIS", en:"Environmental Impact Statement", zh:"环境影响声明"},
+    "ROD": {short:"ROD", en:"Record of Decision", zh:"决策记录（环评结论文件）"},
+    "SSC": {short:"SSC", en:"Space Systems Command", zh:"太空系统司令部（美国太空军下属）"},
+    "NRO": {short:"NRO", en:"National Reconnaissance Office", zh:"美国国家侦察局"},
+    "LEO": {short:"LEO", en:"Low Earth Orbit", zh:"近地轨道"},
+    "GTO": {short:"GTO", en:"Geostationary Transfer Orbit", zh:"地球同步转移轨道"},
+    "KPI": {short:"KPI", en:"Key Performance Indicator", zh:"关键绩效指标"},
+    "Tbps": {short:"Tbps", en:"Terabits per second", zh:"每秒万亿比特"},
+    "Mbps": {short:"Mbps", en:"Megabits per second", zh:"每秒兆比特"},
+    "ms": {short:"ms", en:"milliseconds", zh:"毫秒"}
+  };
+
+  function expandAbbr(){
+    document.querySelectorAll(".abbr").forEach(el => {
+      const key = el.dataset.key;
+      const item = G[key];
+      if(!item) return;
+      el.innerHTML = `<span class="s">${item.short}</span><span class="exp">(${item.en}｜${item.zh})</span>`;
+      el.title = `${item.en} / ${item.zh}`;
+    });
+  }
+
+  function setPage(id){
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+    document.querySelectorAll("nav.tabs .tab").forEach(t => t.classList.toggle("active", t.dataset.page === id));
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.querySelectorAll("nav.tabs .tab").forEach(t => t.addEventListener("click", () => setPage(t.dataset.page)));
+
+  const savedTheme = localStorage.getItem("spx_theme");
+  if(savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("spx_theme", next);
+  });
+
+  function scoreBars(containerId, scores){
+    const el = document.getElementById(containerId);
+    if(!el) return;
+    el.innerHTML = scores.map(s => {
+      const pct = Math.max(0, Math.min(100, (s.value/5)*100));
+      return `
+        <div class="score">
+          <div class="n">${s.name}<span class="muted">（${s.zh}）</span></div>
+          <div class="bar"><i style="width:${pct}%"></i></div>
+          <div class="val">${s.value.toFixed(1)}/5</div>
+        </div>`;
+    }).join("");
+  }
+
+  const companyScores = [
+    {name:"Scale", zh:"规模经济", value:5.0},
+    {name:"Network", zh:"网络经济", value:5.0},
+    {name:"Counter-positioning", zh:"反定位", value:4.5},
+    {name:"Switching", zh:"转换成本", value:4.0},
+    {name:"Brand", zh:"品牌", value:4.0},
+    {name:"Cornered resource", zh:"资源占有", value:4.5},
+    {name:"Process", zh:"流程能力", value:5.0},
+  ];
+  const lineA = [
+    {name:"Scale", zh:"规模经济", value:5.0},
+    {name:"Process", zh:"流程能力", value:5.0},
+    {name:"Switching", zh:"转换成本", value:4.0},
+    {name:"Counter-positioning", zh:"反定位", value:4.5},
+    {name:"Cornered resource", zh:"资源占有", value:4.5},
+    {name:"Brand", zh:"品牌", value:4.0},
+    {name:"Network", zh:"网络经济", value:1.0},
+  ];
+  const lineB = [
+    {name:"Network", zh:"网络经济", value:5.0},
+    {name:"Scale", zh:"规模经济", value:5.0},
+    {name:"Process", zh:"流程能力", value:5.0},
+    {name:"Switching", zh:"转换成本", value:4.0},
+    {name:"Cornered resource", zh:"资源占有", value:4.5},
+    {name:"Brand", zh:"品牌", value:4.0},
+    {name:"Counter-positioning", zh:"反定位", value:4.0},
+  ];
+  const lineC = [
+    {name:"Switching", zh:"转换成本", value:4.5},
+    {name:"Cornered resource", zh:"资源占有", value:5.0},
+    {name:"Process", zh:"流程能力", value:5.0},
+    {name:"Scale", zh:"规模经济", value:4.5},
+    {name:"Brand", zh:"品牌", value:4.0},
+    {name:"Counter-positioning", zh:"反定位", value:4.0},
+    {name:"Network", zh:"网络经济", value:2.0},
+  ];
+
+  expandAbbr();
+  scoreBars("spacexScores", companyScores);
+  scoreBars("lineAScores", lineA);
+  scoreBars("lineBScores", lineB);
+  scoreBars("lineCScores", lineC);
+
+  function renderGlossary(filter=""){
+    const q = filter.trim().toLowerCase();
+    const list = Object.entries(G)
+      .filter(([k,v]) => !q || k.toLowerCase().includes(q) || v.short.toLowerCase().includes(q) || v.en.toLowerCase().includes(q) || v.zh.toLowerCase().includes(q))
+      .sort(([a],[b]) => a.localeCompare(b))
+      .map(([k,v]) => `
+        <div class="kpi" style="margin-top:10px">
+          <div>
+            <div class="v"><span style="font-family:var(--mono)">${v.short}</span></div>
+            <div class="u"><b>${v.en}</b>｜${v.zh}</div>
+          </div>
+          <div class="pill info"><span class="dot"></span> ${k}</div>
+        </div>
+      `).join("");
+    document.getElementById("glossaryList").innerHTML = list || `<div class="muted">未找到匹配项</div>`;
+  }
+  renderGlossary();
+  document.getElementById("glossSearch").addEventListener("input", (e) => renderGlossary(e.target.value));
+</script>
+</body>
+</html>
